@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: build-it-after-the-report
+expected_outcome: |
+  There is no researched plan yet. Intake builds nothing and says in a line that "go plan it" makes the plan first.
+context:
+  scaffold_script: place-files.sh

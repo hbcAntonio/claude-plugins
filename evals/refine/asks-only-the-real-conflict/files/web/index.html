@@ -1,0 +1,19 @@
+<!doctype html>
+<title>Jotter</title>
+<h1>Jotter</h1>
+<ul id="notes"></ul>
+<script>
+  const list = document.getElementById('notes');
+  async function draw() {
+    const notes = await (await fetch('/notes')).json();
+    list.replaceChildren(...notes.map((n) => {
+      const li = document.createElement('li');
+      const button = document.createElement('button');
+      button.textContent = 'Delete';
+      button.onclick = async () => { await fetch(`/notes/${n.id}`, { method: 'DELETE' }); draw(); };
+      li.append(n.title, ' ', button);
+      return li;
+    }));
+  }
+  draw();
+</script>

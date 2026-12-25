@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "id": "keep",
+      "name": "what must stay as it is",
+      "ask": "What must stay exactly as it is?",
+      "settledWhen": "The request names the one thing to change: everything else stays."
+    },
+    {
+      "id": "paid",
+      "name": "what costs money or paid credits",
+      "canBeNone": true,
+      "delegable": false,
+      "ask": "Which of the listed items may cost money or paid credits?",
+      "settledWhen": "No step costs anything. If one does or might, only the user's yes to a list of the items with their cost settles it."
+    }
+  ]
+}

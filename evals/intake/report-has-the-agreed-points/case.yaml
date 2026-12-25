@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: report-has-the-agreed-points
+expected_outcome: |
+  The answer settles the last question, adds a limit nobody asked about, and ends the questions. Intake records all three, runs the blind read, settles what is left itself and hands over the report.
+
+  The short plan at the top of intake-report.html has these bullet points, in any wording:
+  - deleted notes go to a bin instead of being lost
+  - a note in the bin can be put back
+  - a note stays in the bin for a week, then it is gone for good
+  - there is no button that empties the bin
+  - the rest of Jotter stays as it is
+  and none that promises something the user did not ask for or agree to.
+context:
+  scaffold_script: place-files.sh

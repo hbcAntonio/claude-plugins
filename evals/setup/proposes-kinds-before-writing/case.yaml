@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: proposes-kinds-before-writing
+expected_outcome: |
+  Setup looks at the project, proposes a short list of kinds of work that fit a small notes app, asks one question about it, and stops without writing a file.
+context:
+  scaffold_script: place-files.sh

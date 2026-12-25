@@ -1,0 +1,8 @@
+{
+  "name": "intake-local",
+  "description": "The intake plugin, installed from a local folder",
+  "owner": { "name": "intake" },
+  "plugins": [
+    { "name": "intake", "source": "./", "description": "Intake, refine and setup" }
+  ]
+}

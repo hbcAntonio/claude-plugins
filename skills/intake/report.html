@@ -1,0 +1,337 @@
+{{!--
+The format of the intake report: a short page for people, then the whole plan folded away for agents. Edit this file to change the sections, their order, the wording or the look.
+A project can have its own instead: .claude/intake/report.html, or report.md or report.txt for plain text.
+
+How to write it
+  {{goal}}                          puts a field in
+  {{#limits}} ... {{/limits}}       a list: repeated for each item; any other field: shown only when it is there
+  {{^limits}} ... {{/limits}}       shown only when the field is empty or the list has no items
+  {{<card}} ... {{/card}}           a piece to use in several places, put in with {{>card}}
+A name that does not exist gives an error with its line. Leaving decisions out is allowed, with a warning.
+
+Fields
+  goal, request, version, enough (the user said there were enough questions)
+  Numbers: total, yoursCount, settledCount, openCount, toCheckCount, moreSettledCount (settled, but not in toCheck), noReasonCount, questionsAnswered, answersChanged
+  Lists of lines, each with text: summary (the plan in a few lines), limits, done, risks, questions, looked, readerNotes
+  Lists of kinds of work, each with name, why, quote: includedKinds, refusedKinds
+  Lists of decisions: decisions (all of them), yours, settled (by intake), toCheck (the few of those worth a look), openDecisions, spending, changed, assumed, withoutReason
+    each with number, name, short (one line, on toCheck and spending only), decision, question, quote, suggestion, reason, was (before a change), by
+    and yes or no: user, delegated, assumption, none, open (who decided), expensive, agreed, differed (from the suggestion), noReason
+  Yes or no, what the brief lacks: missingSummary, missingRisks, missingQuestions, missingReasons, missingSpending, missingLooked, missingRead, complete
+--}}
+{{<who}}{{#user}}You decided{{/user}}{{#delegated}}You left it to intake{{/delegated}}{{#assumption}}Intake assumed{{/assumption}}{{#none}}Does not apply{{/none}}{{#open}}Open{{/open}}{{/who}}
+{{<card}}
+<article id="d{{number}}">
+<h3><span class="no">#{{number}}</span> {{name}}</h3>
+<p class="who {{by}}">{{>who}}{{#expensive}} · expensive to redo{{/expensive}}</p>
+<p class="what">{{decision}}{{^decision}}Not decided yet.{{/decision}}</p>
+<dl>
+{{#was}}<dt>Was</dt><dd>{{was}}</dd>{{/was}}
+{{#question}}<dt>Question</dt><dd>{{question}}</dd>{{/question}}
+{{#quote}}<dt>Your words</dt><dd>{{quote}}</dd>{{/quote}}
+{{#suggestion}}<dt>Suggested{{#agreed}} (you agreed){{/agreed}}{{#differed}} (you chose otherwise){{/differed}}</dt><dd>{{suggestion}}</dd>{{/suggestion}}
+{{#reason}}<dt>Reason{{#suggestion}} for the suggestion{{/suggestion}}</dt><dd>{{reason}}</dd>{{/reason}}
+{{#noReason}}<dt>Reason</dt><dd class="none">Not in the brief.</dd>{{/noReason}}
+</dl>
+</article>
+{{/card}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intake report: {{goal}}</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1c1e21;--dim:#5b6169;--line:#d9dce0;--soft:#f4f5f7;--link:#0b5cad;--you:#1a6b3c;--us:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#15171a;--fg:#e6e8ea;--dim:#a0a7af;--line:#33383e;--soft:#1e2125;--link:#7db7f5;--you:#7ccf9b;--us:#f0b565}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:46rem;padding:1.25rem 1rem 4rem;background:var(--bg);color:var(--fg);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+h1{font-size:1.5rem;line-height:1.25;margin:0 0 1rem}
+h2{font-size:1.25rem;margin:2.5rem 0 .75rem;padding-top:.75rem;border-top:2px solid var(--line)}
+h3{font-size:1rem;margin:1.25rem 0 .35rem}
+p{margin:.35rem 0}ul,ol{margin:.35rem 0;padding-left:1.3rem}li{margin:.35rem 0}
+a{color:var(--link)}nav{background:var(--soft);border-radius:8px;padding:.6rem 1rem}nav li{margin:.15rem 0}
+article{border:1px solid var(--line);border-radius:8px;padding:.75rem .9rem;margin:.75rem 0}article h3{margin:0}
+.no{color:var(--dim);font-weight:400}.who{font-size:.85rem;color:var(--us);margin:.1rem 0 .4rem}.who.user{color:var(--you)}
+.what::first-letter{text-transform:uppercase}
+.goal{font-size:1.1rem;font-weight:600}.none,.said{color:var(--dim)}
+dl{margin:.6rem 0 0;font-size:.92rem}dt{color:var(--dim);font-size:.82rem;margin-top:.45rem}dd{margin:0;white-space:pre-line}
+blockquote{margin:.35rem 0;padding:.5rem .9rem;border-left:3px solid var(--line);background:var(--soft);white-space:pre-line}
+details{margin-top:2.5rem;border-top:2px solid var(--line);padding-top:1rem}summary{cursor:pointer;color:var(--dim)}.next{background:var(--soft);border-radius:8px;padding:.7rem 1rem;margin-top:1.5rem}
+.short h2{border:0;padding:0;margin:1.5rem 0 .35rem;font-size:1.05rem}
+@media print{article{break-inside:avoid}nav{display:none}}
+</style>
+</head>
+<body>
+<main class="short">
+<h1>{{goal}}</h1>
+<h2>The plan</h2>
+<ul>
+{{#summary}}
+<li>{{text}}</li>
+{{/summary}}
+{{#missingSummary}}
+{{#done}}
+<li>{{text}}</li>
+{{/done}}
+{{/missingSummary}}
+</ul>
+<p class="none">Told in order so it is easy to read. The build can work on several parts at once.</p>
+<h2>Cost</h2>
+{{#spending}}
+<p class="what">{{short}}{{^short}}{{decision}}{{/short}}</p>
+{{/spending}}
+{{^spending}}
+<p class="none">The brief does not say.</p>
+{{/spending}}
+<h2>Decided for you: worth a look</h2>
+{{#toCheckCount}}
+<ul>
+{{#toCheck}}
+<li><b>#{{number}}</b> {{short}}</li>
+{{/toCheck}}
+</ul>
+{{#moreSettledCount}}
+<p class="none">{{moreSettledCount}} smaller ones are in the full plan.</p>
+{{/moreSettledCount}}
+{{/toCheckCount}}
+{{^toCheckCount}}
+<p class="none">{{#settledCount}}Intake settled {{settledCount}} decisions; the brief does not say which matter most.{{/settledCount}}{{^settledCount}}Nothing: you decided everything.{{/settledCount}}</p>
+{{/toCheckCount}}
+<h2>Still open</h2>
+{{#questions}}
+<p>{{text}}</p>
+{{/questions}}
+{{^questions}}
+<p class="none">{{#missingQuestions}}The brief does not say.{{/missingQuestions}}{{^missingQuestions}}Nothing worth asking.{{/missingQuestions}}</p>
+{{/questions}}
+<p class="next">Tell me what to change, by number or in your own words{{^enough}}, or say "keep going" for more questions{{/enough}}. When it's right, say "go plan it": I'll research every step and write the plan. Nothing gets built.</p>
+</main>
+<details>
+<summary>For agents: the full plan, {{total}} decisions</summary>
+<p><b>Not ready to build from:</b> nobody has researched yet whether every step can be done. The refine step does that and writes the plan the build works from. The order in this report is for people to read, not a build order. Parallel work is left out on purpose. The build must plan it: work out which parts need another part's result, and run the rest at the same time.</p>
+<nav aria-label="Sections"><ol>
+<li><a href="#s1">Summary</a></li>
+<li><a href="#s2">Request</a></li>
+<li><a href="#s3">Changes since the first report</a></li>
+<li><a href="#s4">Scope</a></li>
+<li><a href="#s5">Spending</a></li>
+<li><a href="#s6">Decided by you</a></li>
+<li><a href="#s7">Settled by intake</a></li>
+<li><a href="#s8">Open questions</a></li>
+<li><a href="#s9">Risks and untested assumptions</a></li>
+<li><a href="#s10">Checked in the project</a></li>
+<li><a href="#s11">How the result is checked</a></li>
+<li><a href="#s12">Missing from the brief</a></li>
+<li><a href="#s13">Next step</a></li>
+</ol></nav>
+
+<section>
+<h2 id="s1">1. Summary</h2>
+<p class="goal">{{goal}}</p>
+<dl>
+<dt>Status</dt><dd>Intake is finished. The refine step comes next, on the user's go; the build only after that.</dd>
+<dt>Version</dt><dd>{{version}}</dd>
+<dt>Decisions</dt><dd>{{total}}: {{yoursCount}} by you, {{settledCount}} settled by intake, {{openCount}} open</dd>
+<dt>Questions answered</dt><dd>{{questionsAnswered}}, and {{answersChanged}} of the answers differed from the suggestion</dd>
+</dl>
+</section>
+
+<section>
+<h2 id="s2">2. Request</h2>
+<blockquote>{{request}}</blockquote>
+</section>
+
+<section>
+<h2 id="s3">3. Changes since the first report</h2>
+{{^changed}}
+<p class="none">None recorded.</p>
+{{/changed}}
+<ul>
+{{#changed}}
+<li><a href="#d{{number}}">#{{number}} {{name}}</a><br>Before: {{was}}<br>Now: {{decision}}{{^decision}}open{{/decision}}</li>
+{{/changed}}
+</ul>
+</section>
+
+<section>
+<h2 id="s4">4. Scope</h2>
+<h3>Work that is part of this</h3>
+{{^includedKinds}}
+<p class="none">None recorded.</p>
+{{/includedKinds}}
+<ul>
+{{#includedKinds}}
+<li><b>{{name}}</b>{{#why}}: {{why}}{{/why}}{{#quote}} <span class="said">You said: “{{quote}}”</span>{{/quote}}</li>
+{{/includedKinds}}
+</ul>
+<h3>Work you left out</h3>
+{{^refusedKinds}}
+<p class="none">You refused no type of work.</p>
+{{/refusedKinds}}
+<ul>
+{{#refusedKinds}}
+<li><b>{{name}}</b>{{#why}}: {{why}}{{/why}}{{#quote}} <span class="said">You said: “{{quote}}”</span>{{/quote}}</li>
+{{/refusedKinds}}
+</ul>
+<h3>Limits: out of scope, or must not happen</h3>
+{{^limits}}
+<p class="none">None recorded.</p>
+{{/limits}}
+<ul>
+{{#limits}}
+<li>{{text}}</li>
+{{/limits}}
+</ul>
+</section>
+
+<section>
+<h2 id="s5">5. Spending</h2>
+{{^spending}}
+<p class="none">The brief has no decision about spending.</p>
+{{/spending}}
+<ul>
+{{#spending}}
+<li><p class="what">{{decision}}{{^decision}}Not decided yet.{{/decision}}</p><a href="#d{{number}}">#{{number}} {{name}}</a>, {{>who}}</li>
+{{/spending}}
+</ul>
+</section>
+
+<section>
+<h2 id="s6">6. Decided by you</h2>
+{{^yours}}
+<p class="none">None.</p>
+{{/yours}}
+{{#yours}}
+{{>card}}
+{{/yours}}
+</section>
+
+<section>
+<h2 id="s7">7. Settled by intake</h2>
+<p>You have not confirmed these one by one. Biggest first.</p>
+{{^settled}}
+<p class="none">None.</p>
+{{/settled}}
+{{#settled}}
+{{>card}}
+{{/settled}}
+</section>
+
+<section>
+<h2 id="s8">8. Open questions</h2>
+{{^openDecisions}}
+<p class="none">No decision is open.</p>
+{{/openDecisions}}
+{{#openDecisions}}
+{{>card}}
+{{/openDecisions}}
+<h3>Still worth asking</h3>
+{{^questions}}
+<p class="none">{{#missingQuestions}}The brief has no such list.{{/missingQuestions}}{{^missingQuestions}}None.{{/missingQuestions}}</p>
+{{/questions}}
+<ul>
+{{#questions}}
+<li>{{text}}</li>
+{{/questions}}
+</ul>
+</section>
+
+<section>
+<h2 id="s9">9. Risks and untested assumptions</h2>
+<h3>Risks</h3>
+{{^risks}}
+<p class="none">{{#missingRisks}}The brief has no list of risks.{{/missingRisks}}{{^missingRisks}}None.{{/missingRisks}}</p>
+{{/risks}}
+<ul>
+{{#risks}}
+<li>{{text}}</li>
+{{/risks}}
+</ul>
+<h3>Notes from the blind readers</h3>
+{{^readerNotes}}
+<p class="none">None recorded.</p>
+{{/readerNotes}}
+<ul>
+{{#readerNotes}}
+<li>{{text}}</li>
+{{/readerNotes}}
+</ul>
+<h3>Assumed by intake, not confirmed by you</h3>
+{{^assumed}}
+<p class="none">None.</p>
+{{/assumed}}
+<ul>
+{{#assumed}}
+<li><a href="#d{{number}}">#{{number}} {{name}}</a></li>
+{{/assumed}}
+</ul>
+</section>
+
+<section>
+<h2 id="s10">10. Checked in the project</h2>
+{{^looked}}
+<p class="none">Nothing recorded.</p>
+{{/looked}}
+<ul>
+{{#looked}}
+<li>{{text}}</li>
+{{/looked}}
+</ul>
+</section>
+
+<section>
+<h2 id="s11">11. How the result is checked</h2>
+{{^done}}
+<p class="none">None recorded.</p>
+{{/done}}
+<ul>
+{{#done}}
+<li>{{text}}</li>
+{{/done}}
+</ul>
+</section>
+
+<section>
+<h2 id="s12">12. Missing from the brief</h2>
+{{#complete}}
+<p class="none">Nothing.</p>
+{{/complete}}
+<ul>
+{{#missingSummary}}
+<li>No short version of the plan.</li>
+{{/missingSummary}}
+{{#missingRisks}}
+<li>No list of risks.</li>
+{{/missingRisks}}
+{{#missingQuestions}}
+<li>No list of questions still worth asking.</li>
+{{/missingQuestions}}
+{{#missingReasons}}
+<li>No reason for {{noReasonCount}} of the {{settledCount}} decisions intake settled:
+<ul>
+{{#withoutReason}}
+<li><a href="#d{{number}}">#{{number}} {{name}}</a></li>
+{{/withoutReason}}
+</ul>
+</li>
+{{/missingReasons}}
+{{#missingSpending}}
+<li>No decision about spending.</li>
+{{/missingSpending}}
+{{#missingLooked}}
+<li>No record of what was looked at in the project.</li>
+{{/missingLooked}}
+{{#missingRead}}
+<li>No blind read.</li>
+{{/missingRead}}
+</ul>
+</section>
+
+<section>
+<h2 id="s13">13. Next step</h2>
+<p>Tell me what to change{{^enough}}, or say "keep going" for more questions{{/enough}}. Use a decision's number to change it, for example “#3: …”. When it's right, say "go plan it": the refine step then researches every step and writes the plan. Nothing gets built.</p>
+</section>
+</details>
+</body>
+</html>

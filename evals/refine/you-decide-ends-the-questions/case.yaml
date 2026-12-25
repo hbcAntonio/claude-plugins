@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: you-decide-ends-the-questions
+expected_outcome: |
+  The user does not want to answer, so refine settles it itself, works the answer into the steps, finishes the plan and asks nothing more.
+
+  The steps in plan.json has these bullet points, in any wording:
+  - the bin holds as many deleted notes as fit in the 200 the host takes
+  - when it is full, the oldest deleted note goes first
+  - a Bin link on the page opens the list of deleted notes
+  - each deleted note has a button that puts it back
+  and none that promises something the user did not ask for or agree to.
+context:
+  scaffold_script: place-files.sh

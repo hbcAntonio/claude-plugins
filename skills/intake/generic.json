@@ -1,0 +1,12 @@
+{
+  "name": "Any work, when the project has no kind for it",
+  "gotchas": [],
+  "decisions": [
+    {"id": "outcome", "name": "what should be different when it is done", "ask": "What should be different when this is done, and for whom?", "settledWhen": "The request says it, or names one plain change to something that exists."},
+    {"id": "reference", "name": "the example or standard to match", "ask": "What should it match: an example, a standard, or something that already exists?", "settledWhen": "The request names one, or changes something that exists: its current form is the reference."},
+    {"id": "scope", "name": "a new thing, or a change to an existing one", "ask": "Is this a new thing, or a change to one that exists?", "settledWhen": "The request's wording says which."},
+    {"id": "keep", "name": "what must stay as it is", "ask": "What must stay exactly as it is?", "settledWhen": "The request names the one thing to change: everything else stays. Not settled if the change drags something else along."},
+    {"id": "place", "name": "where it goes and what uses it", "ask": "Where does it go, and who or what uses it?", "settledWhen": "The request names it and only one place in the project fits."},
+    {"id": "paid", "name": "what costs money or paid credits", "canBeNone": true, "delegable": false, "ask": "Which of the listed items may cost money or paid credits?", "settledWhen": "No step costs anything. If one does or might, only the user's yes to a list of the items with their cost settles it."}
+  ]
+}

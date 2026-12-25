@@ -1,0 +1,16 @@
+{
+  "name": "Pages: what people see and do in the browser",
+  "gotchas": [
+    ".claude/intake/gotchas/pages.md"
+  ],
+  "decisions": [
+    {
+      "id": "page-task",
+      "name": "what the user is trying to do",
+      "ask": "What is the user trying to do here?",
+      "settledWhen": "The request says it."
+    },
+    "keep",
+    "paid"
+  ]
+}

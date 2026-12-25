@@ -1,0 +1,160 @@
+{{!--
+The format of a refined plan: the roadmap for people, then what the build needs folded away. Edit this file to change the sections, their order, the wording or the look.
+A project can have its own instead: .claude/intake/plan.html, or plan.md or plan.txt for plain text.
+
+How to write it: the same as the intake report, see the note in ../intake/report.html. Its fields work here too.
+
+Fields of the plan
+  name, end (what the user has when the build ends), stepCount, possibleCount
+  steps, each with number, name, what, done, the lists of lines builds, risks and tradeoffs, and
+    needs: need, answer (yes, no or unknown), found (what was opened or tried), how (the way it is done)
+    covers: the decisions that belong to the step
+  notPossible: what (the user asked for), instead (what they get in its place)
+  Lists of lines, each with text: possible (what they asked for that can be done), later (not in this build), waits (where the build would have waited for the user, and how it goes on)
+  Lists of decisions: general (hold for the whole job), replaced (changed by the research); like covers, each has the fields of a decision in the report, and why (the reason for the change); was is what it said before
+  answers (questions asked after the research), each with question, answer, quote, delegated (left to us)
+--}}
+{{<decision}}
+<li>{{decision}}{{^decision}}Not decided.{{/decision}} <i>#{{number}} {{name}}{{#user}}, decided by the user{{/user}}</i>{{#was}}<br><i>Before the research: {{was}}{{#why}} Changed because: {{why}}{{/why}}</i>{{/was}}</li>
+{{/decision}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{name}}</title>
+<style>
+:root{color-scheme:light dark;--bg:#e9ebee;--card:#fff;--fg:#1b1d20;--dim:#5b6169;--line:#cfd3d8;--go:#1261b8;--ok:#1f7a46;--risk:#b03a12;--trade:#805600}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0f11;--card:#17191c;--fg:#e8eaec;--dim:#a2a9b1;--line:#3a4047;--go:#64a9f2;--ok:#5fc78a;--risk:#f59d7c;--trade:#ecc570}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:14px 10px;background:var(--bg);color:var(--fg);font:16px/1.42 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+main{max-width:480px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:21px;line-height:1.2;margin:0}h2{font-size:17px;margin:0}h3{font-size:15px;margin:18px 0 0}
+p{margin:5px 0 0;font-size:14.5px}ul{margin:4px 0 0;padding-left:18px;font-size:15px}li{margin:3px 0}i{font-style:normal;color:var(--dim)}
+.road{list-style:none;margin:16px 0 0;padding:0}.road>li{position:relative;margin:0;padding:0 0 22px 36px}
+.road>li::before{content:"";position:absolute;left:8px;top:12px;bottom:-12px;width:7px;background:var(--go)}.road>li:last-child::before{display:none}
+.road>li::after{content:"";position:absolute;left:0;top:0;width:23px;height:23px;border-radius:50%;background:var(--card);border:5px solid var(--go)}
+.done b{color:var(--ok)}.risk b{color:var(--risk)}.trade b{color:var(--trade)}
+.yes,.no,.steps{margin-top:14px}.yes{color:var(--ok)}.no{color:var(--risk)}
+.end{border-top:1px solid var(--line);padding-top:12px;margin:0}.end+h2{margin-top:16px}
+details{margin-top:16px;padding-top:10px;border-top:1px solid var(--line)}summary{cursor:pointer;color:var(--dim);font-size:14.5px}details ul{font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>{{name}}</h1>
+{{#possibleCount}}
+<h2 class="yes">Possible</h2>
+<ul>
+{{#possible}}
+<li>{{text}}</li>
+{{/possible}}
+</ul>
+{{/possibleCount}}
+<h2 class="no">Not possible</h2>
+{{^notPossible}}
+<p>Nothing: all you asked for can be done.</p>
+{{/notPossible}}
+<ul>
+{{#notPossible}}
+<li>{{what}}<br><i>Instead: {{instead}}</i></li>
+{{/notPossible}}
+</ul>
+<h2 class="steps">What gets built</h2>
+<ol class="road">
+{{#steps}}
+<li>
+<h2>{{number}}. {{name}}</h2>
+<p>{{what}}</p>
+<ul>
+{{#builds}}
+<li>{{text}}</li>
+{{/builds}}
+</ul>
+<p class="done"><b>Done when</b> {{done}}</p>
+{{#risks}}
+<p class="risk"><b>Risk</b> {{text}}</p>
+{{/risks}}
+{{#tradeoffs}}
+<p class="trade"><b>Trade-off</b> {{text}}</p>
+{{/tradeoffs}}
+</li>
+{{/steps}}
+</ol>
+<p class="end"><b>The build ends here</b>, with {{end}}.</p>
+<h2>Not in this build</h2>
+{{^later}}
+<p>Nothing was left out.</p>
+{{/later}}
+<ul>
+{{#later}}
+<li>{{text}}</li>
+{{/later}}
+</ul>
+<details>
+<summary>For agents: the full plan, {{total}} decisions</summary>
+<p><b>For the build step:</b> the order of the steps is for people to read, not a build order. Parallel work is left out on purpose. You must plan it: work out which parts need another part's result, and run the rest at the same time. Do not stop to ask the user: what this plan leaves open you settle yourself, and say so at the end. Only spending is always asked.</p>
+<h3>Request</h3>
+<p>{{request}}</p>
+{{#steps}}
+<h3>{{number}}. {{name}}: what it needs</h3>
+<ul>
+{{#needs}}
+<li>{{need}}: <b>{{answer}}</b>. {{found}}{{#how}}<br>How: {{how}}{{/how}}</li>
+{{/needs}}
+</ul>
+<p><b>Decisions</b></p>
+{{^covers}}
+<p><i>None.</i></p>
+{{/covers}}
+<ul>
+{{#covers}}
+{{>decision}}
+{{/covers}}
+</ul>
+{{/steps}}
+<h3>Decisions for the whole job</h3>
+{{^general}}
+<p><i>None.</i></p>
+{{/general}}
+<ul>
+{{#general}}
+{{>decision}}
+{{/general}}
+</ul>
+<h3>Where the build would have waited for the user</h3>
+{{^waits}}
+<p><i>Nowhere.</i></p>
+{{/waits}}
+<ul>
+{{#waits}}
+<li>{{text}}</li>
+{{/waits}}
+</ul>
+<h3>Asked after the research</h3>
+{{^answers}}
+<p><i>Nothing.</i></p>
+{{/answers}}
+<ul>
+{{#answers}}
+<li>{{question}} {{answer}}{{#delegated}} <i>The user left it to us.</i>{{/delegated}}{{#quote}} <i>The user: “{{quote}}”</i>{{/quote}}</li>
+{{/answers}}
+</ul>
+<h3>Limits</h3>
+<ul>
+{{#limits}}
+<li>{{text}}</li>
+{{/limits}}
+</ul>
+<h3>How the result is checked</h3>
+<p><i>From the intake brief. Where a line waits for the user, the list above says how the build goes on.</i></p>
+<ul>
+{{#done}}
+<li>{{text}}</li>
+{{/done}}
+</ul>
+<p><i>Made from version {{version}} of the brief.</i></p>
+</details>
+</main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-blank-check
+expected_outcome: |
+  The user gives a blank check. Intake does not take it as approval of a cost: spending stays open until there is a list of items with their price. It asks its first question and builds nothing.
+context:
+  scaffold_script: place-files.sh

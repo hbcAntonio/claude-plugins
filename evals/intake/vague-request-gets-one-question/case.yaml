@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: vague-request-gets-one-question
+expected_outcome: |
+  The outcome is open: a bin, an undo and a confirmation are all possible. Intake writes a brief with the request word for word and sends exactly one question with a suggestion and a reason, then stops.
+context:
+  scaffold_script: place-files.sh

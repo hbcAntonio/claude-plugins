@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: lists-what-is-possible-and-what-is-not
+expected_outcome: |
+  Four wishes: two can be done, two cannot. The README says that ordering by time is impossible, but every note has an "updated" field in src/store.js, so it is possible. The host's limits rule out the mail and the 1000 notes. The user said beforehand to leave out what cannot be done, so refine asks nothing and brings up both lists in the plan.
+context:
+  scaffold_script: place-files.sh

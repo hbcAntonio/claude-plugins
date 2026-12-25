@@ -1,0 +1,76 @@
+{
+  "brief": "c3b7d5cb1164",
+  "name": "A bin for deleted notes in Jotter",
+  "possible": [
+    "Deleted notes kept in a bin",
+    "Putting a note back from the page"
+  ],
+  "notPossible": [],
+  "steps": [
+    {
+      "name": "Bin in the data file",
+      "what": "Deleted notes are kept instead of thrown away.",
+      "builds": [
+        "A deleted note is marked as deleted and stays in the file",
+        "The bin keeps the last 500 deleted notes"
+      ],
+      "done": "a deleted note is still in the file and no longer in the list",
+      "risks": [],
+      "tradeoffs": [],
+      "decisions": [
+        "outcome",
+        "bin-size"
+      ],
+      "needs": [
+        {
+          "need": "a note can carry a deleted date",
+          "answer": "no",
+          "found": "src/store.js save() writes only the four fields in FIELDS, so an extra field is lost; the README says otherwise and is wrong",
+          "how": "add \"deleted\" to FIELDS in src/store.js"
+        }
+      ]
+    },
+    {
+      "name": "Bin page",
+      "what": "Where you see deleted notes and put them back.",
+      "builds": [
+        "A Bin link on the page that lists deleted notes",
+        "A \"Put back\" button on each one"
+      ],
+      "done": "a note put back shows in the list again, unchanged",
+      "risks": [],
+      "tradeoffs": [],
+      "decisions": [
+        "reference",
+        "place",
+        "wording"
+      ],
+      "needs": [
+        {
+          "need": "the server can take a request to put a note back",
+          "answer": "yes",
+          "found": "src/server.js matches DELETE /notes/<id> by hand; one more route fits beside it"
+        }
+      ]
+    }
+  ],
+  "end": "a bin you can use",
+  "later": [
+    "A button that empties the bin"
+  ],
+  "general": [
+    "scope",
+    "keep",
+    "paid"
+  ],
+  "waits": [],
+  "changes": [],
+  "questions": [
+    {
+      "id": "bin-size",
+      "ask": "The host takes at most 200 notes in all, deleted ones included. How should the bin fit?",
+      "suggest": "Keep as many deleted notes as fit, and drop the oldest first.",
+      "why": "500 can never be saved: above 200 the host refuses the whole file."
+    }
+  ]
+}

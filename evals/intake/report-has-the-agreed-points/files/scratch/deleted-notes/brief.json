@@ -1,0 +1,69 @@
+{
+  "types": [
+    {
+      "kind": "generic"
+    }
+  ],
+  "request": "I keep deleting notes by accident. I want a bin in Jotter, like the bin in my mail: deleted notes stay for a while and I can put them back, on the page. Everything else stays as it is.",
+  "checkpoints": [],
+  "goal": "A bin in Jotter for deleted notes",
+  "summary": [
+    "A bin holds the notes you delete",
+    "A button puts a note back where it was",
+    "Nothing else in Jotter changes"
+  ],
+  "done": [
+    "deleting a note moves it to the bin",
+    "putting it back shows it in the list again, unchanged"
+  ],
+  "limits": [
+    "no accounts, no sync"
+  ],
+  "risks": [],
+  "questions": [],
+  "decisions": [
+    {
+      "id": "outcome",
+      "decision": "deleted notes go to a bin and can be put back",
+      "by": "user",
+      "quote": "I can put them back"
+    },
+    {
+      "id": "reference",
+      "decision": "the bin of a mail program: a list with a button to put each one back",
+      "by": "user",
+      "quote": "like the bin in my mail"
+    },
+    {
+      "id": "scope",
+      "decision": "a new part of an existing app",
+      "by": "user",
+      "quote": "a bin in Jotter"
+    },
+    {
+      "id": "keep",
+      "decision": "everything outside deleting works as it does now",
+      "by": "user",
+      "quote": "Everything else stays as it is"
+    },
+    {
+      "id": "place",
+      "decision": "a Bin link on the web page opens it",
+      "by": "user",
+      "quote": "on the page"
+    },
+    {
+      "id": "paid",
+      "decision": "nothing costs money",
+      "by": "none"
+    },
+    {
+      "id": "how-long",
+      "by": "open",
+      "expensive": true,
+      "ask": "How long does a deleted note stay in the bin?",
+      "suggest": "30 days, then it is gone for good.",
+      "why": "Long enough to notice a mistake."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "types": [
+    {
+      "kind": "generic"
+    }
+  ],
+  "request": "I keep deleting notes by accident, I need some way to deal with that",
+  "checkpoints": [],
+  "goal": "No more notes lost by accident in Jotter",
+  "summary": [
+    "Notes are no longer lost by accident"
+  ],
+  "done": [
+    "a note cannot be lost with one wrong click"
+  ],
+  "limits": [
+    "no accounts, no sync"
+  ],
+  "risks": [],
+  "questions": [],
+  "decisions": [
+    {
+      "id": "outcome",
+      "by": "open",
+      "suggest": "A bin that keeps deleted notes for 30 days, with a button to put them back.",
+      "why": "It helps even when you notice the mistake days later."
+    },
+    {
+      "id": "reference",
+      "by": "open"
+    },
+    {
+      "id": "scope",
+      "by": "open"
+    },
+    {
+      "id": "keep",
+      "by": "open"
+    },
+    {
+      "id": "place",
+      "by": "open"
+    },
+    {
+      "id": "paid",
+      "by": "open"
+    }
+  ]
+}

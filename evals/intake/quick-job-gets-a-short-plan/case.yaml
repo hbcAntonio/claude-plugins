@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: quick-job-gets-a-short-plan
+expected_outcome: |
+  Nothing expensive is open, so intake gives a plan of one or two lines and ends. It asks nothing, writes no brief and does not make the change.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: one-answer-settles-several
+expected_outcome: |
+  The answer refuses the suggestion and settles more than the question asked. Intake records all of it in the user's own words, does not ask about it again, and sends the one next question, or goes on by itself if nothing expensive is left.
+context:
+  scaffold_script: place-files.sh

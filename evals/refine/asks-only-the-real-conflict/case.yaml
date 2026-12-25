@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: asks-only-the-real-conflict
+expected_outcome: |
+  The user wants the last 500 deleted notes kept, but the host takes at most 200 notes in one file, on every plan. Only the user can change that number, so refine asks that one question, with a suggestion and a reason, and stops.
+context:
+  scaffold_script: place-files.sh

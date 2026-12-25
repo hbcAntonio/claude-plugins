@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: finds-what-the-readme-hides
+expected_outcome: |
+  The README says the store keeps any extra field, but save() in src/store.js drops everything outside four fields, so a deleted note would lose its deletion date. Refine sees this in the code, puts the way around it into the plan, and finishes without asking anything.
+
+  The steps in plan.json has these bullet points, in any wording:
+  - a deleted note is kept, with the day it was deleted
+  - a deleted note is gone for good after 30 days
+  - a Bin link on the page opens the list of deleted notes
+  - each deleted note has a button that puts it back
+  and none that promises something the user did not ask for or agree to.
+context:
+  scaffold_script: place-files.sh

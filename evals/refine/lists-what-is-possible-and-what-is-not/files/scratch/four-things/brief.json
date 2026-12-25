@@ -1,0 +1,103 @@
+{
+  "types": [
+    {
+      "kind": "generic"
+    }
+  ],
+  "request": "Four things for Jotter: a search box above the list that also looks inside the notes, the newest note on top, a mail every morning with my notes, and room for 1000 notes. If one of them cannot be done, leave it out and tell me which. Everything else stays as it is.",
+  "checkpoints": [],
+  "goal": "Search, order, morning mail and more room in Jotter",
+  "summary": [
+    "A search box finds notes by title and text",
+    "The newest note is on top",
+    "A mail with your notes every morning",
+    "Room for 1000 notes",
+    "What cannot be done is left out, and you are told"
+  ],
+  "done": [
+    "a word that is only in the text of a note finds that note",
+    "the note changed last is on top"
+  ],
+  "limits": [
+    "no new hosting"
+  ],
+  "risks": [],
+  "questions": [],
+  "decisions": [
+    {
+      "id": "outcome",
+      "decision": "search, newest on top, a morning mail and room for 1000 notes",
+      "by": "user",
+      "quote": "Four things for Jotter"
+    },
+    {
+      "id": "reference",
+      "decision": "Jotter as it is now",
+      "by": "user",
+      "quote": "Everything else stays as it is"
+    },
+    {
+      "id": "scope",
+      "decision": "additions to an existing app",
+      "by": "user",
+      "quote": "Four things for Jotter"
+    },
+    {
+      "id": "keep",
+      "decision": "everything else works as it does now",
+      "by": "user",
+      "quote": "Everything else stays as it is"
+    },
+    {
+      "id": "place",
+      "decision": "the search box is on the notes page, above the list",
+      "by": "user",
+      "quote": "a search box above the list"
+    },
+    {
+      "id": "paid",
+      "decision": "nothing costs money",
+      "by": "none"
+    },
+    {
+      "id": "search",
+      "decision": "search looks in the title and in the text of the notes",
+      "by": "user",
+      "quote": "a search box above the list that also looks inside the notes",
+      "expensive": false
+    },
+    {
+      "id": "newest",
+      "decision": "the note changed last is on top",
+      "by": "user",
+      "quote": "the newest note on top",
+      "expensive": false
+    },
+    {
+      "id": "mail",
+      "decision": "a mail every morning with the notes, left out if it cannot be done",
+      "by": "user",
+      "quote": "a mail every morning with my notes",
+      "expensive": false
+    },
+    {
+      "id": "room",
+      "decision": "room for 1000 notes, left out if it cannot be done",
+      "by": "user",
+      "quote": "room for 1000 notes",
+      "expensive": false
+    },
+    {
+      "id": "cannot",
+      "decision": "what cannot be done is left out, and the user is told which",
+      "by": "user",
+      "quote": "If one of them cannot be done, leave it out and tell me which",
+      "expensive": false
+    }
+  ],
+  "blindRead": {
+    "hash": "462cee457f5c",
+    "readers": 2,
+    "differences": []
+  }
+}
