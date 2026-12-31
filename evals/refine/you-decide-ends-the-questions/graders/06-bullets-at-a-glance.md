@@ -6,4 +6,4 @@ focus:
 weight: 1
 ---
 
-Every bullet point of the steps in plan.json is short and in plain words: no file names, no terms of the code, no decision numbers.
+Every entry in every "builds" list of plan.json is short and in plain words: no file names, no terms of the code, no decision numbers. Only the "builds" lists are judged: "needs" and the rest are notes for the build and may use any words.

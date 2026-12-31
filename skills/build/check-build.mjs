@@ -108,7 +108,7 @@ function main(argv) {
   copyFileSync(join(dir, 'chart.json'), join('.claude', 'intake', 'chart.json'));
   const report = join(dir, 'build-report.html');
   writeFileSync(report, buildReport(build, plan, brief));
-  console.log(`DONE\nReport: ${report}\nChart: ${chart.page}\nHand the user those two files as they are, and in two lines at most: what to try, and what waits on them.`);
+  console.log(`DONE\nReport: ${report}\nChart: ${chart.page}\nHand the user those two files as they are. Your whole reply is them and two short lines: how to try it, and what waits on them. No headings, nothing about checks or how it was built: the report has that.`);
   return 0;
 }
 

@@ -18,7 +18,7 @@ export const FORMAT = `The chart is the whole app at a glance, this job included
     "links": [ ["notes", "file", "saves"] ] },
     { "id": "editor", "name": "Editing a note", "rows": [ ... ] } ],
   "notes": ["for agents only, folded away: how to build and check this app"] }
-- status: built, partly (exists, being changed or unfinished), idea (not built yet), step (nothing to build; avoid it).
+- status: built (works now, and what the person gets from it stays the same, even if its code is touched), partly (unfinished, or what the person gets from it is changing), idea (not built yet), step (nothing to build; avoid it).
 - "try": true marks something the user should try now.
 - kind (optional): ${Object.keys(KIND).join(', ')}.
 - A part with parts of its own gets its own page, opened by its box ("page"), instead of more boxes here.
