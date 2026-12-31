@@ -10,6 +10,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { findTemplate, makeReport } from './report.mjs';
+import { jobChart } from './chart.mjs';
 
 const BY = ['user', 'delegated', 'assumption', 'open', 'none'];
 const text = (v) => typeof v === 'string' && v.trim() !== '';
@@ -282,12 +283,14 @@ function main(argv) {
   }
   if (r.status === 'READ') { console.log(`READ ${r.hash}\nNo expensive decision is open. Two blind readers are due on this version: round ${r.round} of ${ROUNDS}.${r.round === ROUNDS ? ' It is the last: what they still find you settle yourself.' : ''}`); return 1; }
   if (r.status === 'DONE') {
+    const chart = jobChart(dirname(args[0]));
+    if (chart.message) { console.log(chart.message); return chart.status; }
     const template = findTemplate(dirname(kinds), dirname(fileURLToPath(import.meta.url)));
     const { text: filled, omitted } = makeReport(template, brief, { job: loadJob(kindsOf(brief)), kindName: (k) => load(k).name.split(':')[0], result: r });
     const report = join(dirname(args[0]), `intake-report${extname(template)}`);
     writeFileSync(report, filled);
     const warning = omitted.length ? `\nWarning: this report's format leaves out ${omitted.length} of the ${brief.decisions.length} decisions: ${omitted.map((n) => `#${n}`).join(', ')}.` : '';
-    console.log(`DONE ${r.hash}\n${r.settled ? 'The rounds of blind readers are done, and you settled what they still found.' : 'Both blind readers would build the same thing.'} Intake ends here: build nothing.\nReport: ${report}\nHand the user that file as it is, with exactly this, nothing before or after:\n${closing(r.enough)}\nThe plan: ${report}${warning}`);
+    console.log(`DONE ${r.hash}\n${r.settled ? 'The rounds of blind readers are done, and you settled what they still found.' : 'Both blind readers would build the same thing.'} Intake ends here: build nothing.\nReport: ${report}\nChart: ${chart.page}\nHand the user those two files as they are, with exactly this, nothing before or after:\n${closing(r.enough)}\nThe plan: ${report}\nThe chart: ${chart.page}${warning}`);
     return 0;
   }
   const q = r.question;

@@ -71,7 +71,8 @@ Run `CHECK <scratch>/<job>/brief.json` after every change to the brief. **One qu
 - `ASK` (exit 1): send the message, then stop and wait. Record the answer, and any other decision the user's words settled, and run it again. There is no cap on the number of questions.
 - `CHECKPOINT` (exit 1): due after every 10 answered questions while something is still open; yes or no to a type does not count. A check-in, not a limit. It shows the next three questions so the user can judge whether they matter; if one reads too general, word it for this job (`ask`) and run the check again first. Send the message, stop and wait, then add `{ "at": <printed number>, "asked": "...", "quote": "their words", "enough": true or false }` to `checkpoints`. Keep aligning: the questions go on. Enough: settle every open decision yourself, normally as you would have suggested, `by` `delegated` with `asked` and `quote` from the checkpoint and no `matched`; do the same with what the blind read finds, and point out the biggest of these in the report. Enough ends the questions only; it is never the go to build, here or later. What is always the user's call, such as spending, is still asked. If the user says "enough" unasked, record it the same way, `at` being the answers so far.
 - `READ` (exit 1): run the blind read below.
-- `DONE` (exit 0): hand over the report it wrote (see Report). Intake ends here. What the user may answer:
+- `CHART` (exit 1): the user also gets the whole app as one chart, with this job on it. Write the file it names, in the format it prints, and run the check again. Reading the source for it is fine.
+- `DONE` (exit 0): hand over the report and the chart it wrote (see Report). Intake ends here. What the user may answer:
   - A change, however positive it sounds: put it in the brief (the decision, `asked`, `quote`, and whatever else it affects) and run the check again; a changed brief needs a new read, so take `blindRead` out. Every decision that changed gets `"was"`: what the first report said, or "not in the first report"; set it once. `DONE` then writes the updated report: hand it over. As many rounds as the user wants.
   - "Keep going": ask what `questions` holds, biggest first, one per message, as open decisions, and take each out of the list; if they had said enough, first add a checkpoint with `enough` false and `at` the number of questions asked.
   - "Go plan it", "go build the plan", or a plain yes: their go to plan. Use the `refine` skill on this brief. It is never a go to build.
@@ -85,7 +86,7 @@ A subagent or worker session sends the question to the session that started it.
 `DONE` writes the report next to the brief, and the user revises the plan on it. Its format is not intake's business: it lives in a template, `report-template.html` next to this file, or the project's own in `.claude/intake/` (`report.html`, `.md` or `.txt`). The note at its top says how to change it.
 
 - The script writes the report, not you. Never edit, shorten, summarize or retell it. Something is wrong or unclear in it: fix the brief and run the check again.
-- Send the file with the tool that puts a file in front of the user, or link it when there is none, and with it only the closing lines as printed.
+- Send both files with the tool that puts a file in front of the user, or link them when there is none, and with them only the closing lines as printed.
 - The user asks to see the plan: the same file, from a new run of the check.
 - The user wants the report to look different: change the template, never the brief or this skill. An error that names the template is about that file, not the brief: tell the user, and fix it only if they say so.
 

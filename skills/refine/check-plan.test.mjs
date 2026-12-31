@@ -128,11 +128,13 @@ test('command line', () => {
   put('plan.json', { ...full, questions: [{ id: 'q', ask: 'Where?', suggest: 's', why: 'w' }] });
   assert.match(cli().stdout, /^ASK q \(1 open\)\nSend .+:\nOne question I must ask.+settle it myself\.\n\nWhere\?\nSuggested: s\nWhy: w\n$/);
   put('plan.json', full);
+  assert.match(cli().stdout, /^CHART\n/);
+  put('chart.json', { name: 'App', pages: [{ id: 'main', name: 'Overview', rows: [{ boxes: [{ id: 'a', name: 'Page', status: 'built' }] }] }] });
   const before = readFileSync(file, 'utf8');
   const done = cli();
   assert.equal(done.status, 0, done.stdout + done.stderr);
   const page = join(root, 'plan.html');
-  assert.equal(done.stdout, `DONE ${hash}\nEvery step is researched. Refine ends here: build nothing.\nPlan: ${page}\nHand the user that file as it is, with exactly this, nothing before or after:\n${CLOSING}\nThe plan: ${page}\n`);
+  assert.equal(done.stdout, `DONE ${hash}\nEvery step is researched. Refine ends here: build nothing.\nPlan: ${page}\nChart: ${join(root, 'chart.html')}\nHand the user those two files as they are, with exactly this, nothing before or after:\n${CLOSING}\nThe plan: ${page}\nThe chart: ${join(root, 'chart.html')}\n`);
   assert.match(readFileSync(page, 'utf8'), /^<!doctype html>/);
   assert.equal(readFileSync(file, 'utf8'), before);
   put('plan.json', { ...full, steps: [] });

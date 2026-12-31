@@ -5,8 +5,8 @@ Three skills for the part before building.
 | Skill | What it does |
 | --- | --- |
 | `/intake:setup` | Once per project: looks at the project, agrees with you on its kinds of work and what to ask in each, and writes `.claude/intake/`. |
-| `/intake:intake` | Settles what is expensive to get wrong, one question at a time, and ends in a report. |
-| `/intake:refine` | Researches every step of a finished intake and writes the plan the build works from. |
+| `/intake:intake` | Settles what is expensive to get wrong, one question at a time, and ends in a report and a chart of the whole app. |
+| `/intake:refine` | Researches every step of a finished intake and writes the plan the build works from, with the chart brought up to date. |
 
 None of them builds. Without setup, intake still works, with one general set of questions. Needs Node 20 or later on the path.
 
@@ -28,7 +28,7 @@ If the project already has its own `intake` or `refine` in `.claude/skills`, bot
 From this folder. They need no account and cost nothing:
 
 ```
-node --test skills/intake/check-brief.test.mjs skills/refine/check-plan.test.mjs skills/setup/check-kinds.test.mjs
+node --test skills/intake/chart.test.mjs skills/intake/check-brief.test.mjs skills/refine/check-plan.test.mjs skills/setup/check-kinds.test.mjs
 ```
 
 ## Evals
@@ -36,7 +36,11 @@ node --test skills/intake/check-brief.test.mjs skills/refine/check-plan.test.mjs
 These run Claude on small example projects, and use your account. `--scaffold` lets each case place its example files.
 
 ```
-claude plugin eval . --scaffold --allow-tools Bash Write Edit --runs 1 --ablation none --no-publish
+bash evals/run.sh --runs 1
 ```
 
-Add `--tag setup`, `--tag intake` or `--tag refine` for one skill, or `--case <name>` for one case. They need Bash, which the eval command refuses on Windows itself: run them in WSL2, on Linux or on a Mac.
+Add `--tag setup`, `--tag intake` or `--tag refine` for one skill, or `--case <name>` for one case. Run them in WSL2 or on Linux: the eval command refuses Bash on Windows itself. The script tests the last commit of the current branch.
+
+## Chart
+
+`chart.json` describes the whole app: parts, how they connect, and whether each is built, partly built or an idea. Intake and refine write it beside the brief, starting from `.claude/intake/chart.json` when the project has one. `node skills/intake/chart.mjs chart.json` draws it.

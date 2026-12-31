@@ -6,6 +6,7 @@ import { dirname, extname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkBrief, kindsOf, openKinds } from '../intake/check-brief.mjs';
 import { FIELDS as BRIEF, fillTemplate, findTemplate, reportData } from '../intake/report.mjs';
+import { jobChart } from '../intake/chart.mjs';
 
 const text = (v) => typeof v === 'string' && v.trim() !== '';
 const texts = (v) => Array.isArray(v) && v.every(text);
@@ -158,6 +159,8 @@ function main(argv) {
     console.log(`ASK ${q.id} (${r.open} open)\n${SEND}\n${head}${q.ask}\nSuggested: ${q.suggest}\nWhy: ${q.why}`);
     return 1;
   }
+  const chart = jobChart(dirname(args[0]));
+  if (chart.message) { console.log(chart.message); return chart.status; }
   const here = dirname(fileURLToPath(import.meta.url));
   const template = findTemplate(dirname(kinds), here, 'plan');
   const data = planData(plan, brief, { job, kindName: (n) => load(n).name.split(':')[0], result: intake });
@@ -165,7 +168,7 @@ function main(argv) {
   const page = join(dirname(args[0]), `plan${extname(template)}`);
   writeFileSync(page, filled);
   const warning = omitted.length ? `\nWarning: this plan's format leaves out ${omitted.length} of the ${brief.decisions.length} decisions: ${omitted.map((n) => `#${n}`).join(', ')}.` : '';
-  console.log(`DONE ${intake.hash}\nEvery step is researched. Refine ends here: build nothing.\nPlan: ${page}\nHand the user that file as it is, with exactly this, nothing before or after:\n${CLOSING}\nThe plan: ${page}${warning}`);
+  console.log(`DONE ${intake.hash}\nEvery step is researched. Refine ends here: build nothing.\nPlan: ${page}\nChart: ${chart.page}\nHand the user those two files as they are, with exactly this, nothing before or after:\n${CLOSING}\nThe plan: ${page}\nThe chart: ${chart.page}${warning}`);
   return 0;
 }
 

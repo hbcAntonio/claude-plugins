@@ -65,6 +65,8 @@ Write `<scratch>/<job>/plan.json`:
 - `needs`: at least one for each step. `how` is due for a `no` and an `unknown`.
 - Every decision of the brief is in the `decisions` of the steps it belongs to, or in `general`, so that none drops out unseen.
 
+Then bring `chart.json` beside the brief up to date with what the research found: a part that turns out to exist is built or partly, a new piece the steps need is an idea.
+
 ## 4. Check and ask
 
 Run `CHECK` after every change to `plan.json`.
@@ -75,7 +77,8 @@ Run `CHECK` after every change to `plan.json`.
   - A question is `{ "id": "<the decision it changes, or a new id>", "ask": "...", "suggest": "...", "why": "..." }`. Answered, it gets `"by": "user"`, `answer`, and `quote` with their exact words.
   - They leave it to you ("you decide", "I don't want to answer"): add `"left": { "asked": "...", "quote": "their words" }`, answer every open question yourself with `"by": "delegated"`, and ask nothing more. Spending stays the user's call.
   - Work the answer into the steps. One that changes a decision also goes into `changes`.
-- `DONE` (exit 0): it wrote the plan. Hand it over as it says. Refine ends here.
+- `CHART` (exit 1): there is no chart for this job yet. Write the file it names, in the format it prints, and run the check again.
+- `DONE` (exit 0): it wrote the plan and the chart. Hand them over as it says. Refine ends here.
   - The user wants a change: put it in `plan.json`, research what it touches, and run the check again. A change to one of their decisions is a question they answered. As many rounds as they want.
   - "Yes", "ok", "build it": starts nothing here. Say only that the plan is finished, and give its path. A build is called with that path, by a build command or in words ("build <path>"); that is new work, not refine.
 - `BROKEN` (exit 2): fix the plan; never work around the check. If the brief changed, look at what is new and set the new hash.

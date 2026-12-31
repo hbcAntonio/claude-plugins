@@ -457,10 +457,11 @@ test('command line, in a project with its own kinds', () => {
   const tint = { id: 'tint', decision: 'x', by: 'assumption', expensive: false, why: 'w', short: 'Tint: x' };
   write(passed(brief([...ready, tint])));
   const before = readFileSync(file, 'utf8');
+  writeFileSync(join(root, 'chart.json'), JSON.stringify({ name: 'App', pages: [{ id: 'main', name: 'Overview', rows: [{ boxes: [{ id: 'a', name: 'Page', status: 'built' }] }] }] }));
   const due = cli(file);
   assert.equal(due.status, 0);
   assert.equal(due.stdout.replace(/^DONE [0-9a-f]{12}\n/, ''),
-    `Both blind readers would build the same thing. Intake ends here: build nothing.\nReport: ${file2}\nHand the user that file as it is, with exactly this, nothing before or after:\n${closing(false)}\nThe plan: ${file2}\n`);
+    `Both blind readers would build the same thing. Intake ends here: build nothing.\nReport: ${file2}\nChart: ${join(root, 'chart.html')}\nHand the user those two files as they are, with exactly this, nothing before or after:\n${closing(false)}\nThe plan: ${file2}\nThe chart: ${join(root, 'chart.html')}\n`);
   // written twice, it is the same file, and the brief is left alone
   const one = readFileSync(file2, 'utf8');
   cli(file);
@@ -510,7 +511,9 @@ test('command line, in a project without an intake folder: the generic kind', ()
   write(done);
   assert.match(cli(file).stdout, /^READ /);
   write(passed(done));
-  assert.match(cli(file).stdout, /^DONE /);
+  assert.match(cli(file).stdout, /^CHART\n[^\n]+chart\.json, then run the check again/);
+  writeFileSync(join(root, 'chart.json'), JSON.stringify({ name: 'App', pages: [{ id: 'main', name: 'Overview', rows: [{ boxes: [{ id: 'a', name: 'Page', status: 'built' }] }] }] }));
+  assert.match(cli(file).stdout, /^DONE [^]+The chart: [^\n]+chart\.html\n$/);
 });
 
 // `claude plugin eval` takes a folder holding a report.html for eval output, and the run then sees it empty
