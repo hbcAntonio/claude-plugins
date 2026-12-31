@@ -1,8 +1,8 @@
 {
-  "name": "intake-local",
-  "description": "The intake plugin, installed from a local folder",
-  "owner": { "name": "intake" },
+  "name": "devloop-local",
+  "description": "The dev loop plugin, installed from a local folder",
+  "owner": { "name": "devloop" },
   "plugins": [
-    { "name": "intake", "source": "./", "description": "Intake, refine and setup" }
+    { "name": "devloop", "source": "./", "description": "Intake, refine, build and learn, for any project" }
   ]
 }
