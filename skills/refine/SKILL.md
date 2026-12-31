@@ -13,7 +13,7 @@ It starts from a finished intake brief, `<scratch>/<job>/brief.json`. No finishe
 
 ## 1. Steps
 
-Read the brief and the gotcha files of its kinds (`node "${CLAUDE_SKILL_DIR}/../intake/check-brief.mjs" --gotchas <kind,kind>`). Split the job into the things that get built, in the order that is easiest to follow. A step is a thing ("Greybox map", "2 boss fights"), never an activity: no "research", "test", "review" or "plan" step, and none that waits for the user. The order is strictly linear and marks no dependencies; it is for reading, and the build works out itself what can run at the same time.
+Read the brief and the gotcha files of its kinds (`node "${CLAUDE_SKILL_DIR}/../intake/check-brief.mjs" --gotchas <kind,kind>`). Split the job into the things that get built, in the order that is easiest to follow. A step is a thing ("CSV download", "2 summary charts"), never an activity: no "research", "test", "review" or "plan" step, and none that waits for the user. The order is strictly linear and marks no dependencies; it is for reading, and the build works out itself what can run at the same time.
 
 ## 2. Research every step
 
@@ -24,7 +24,7 @@ For each step, ask what must exist or be possible for it to come through: the en
 - **A no is where the research starts, not where it ends.** Find the way that does work, down to where the change goes, and write it in `how`. More work, such as new code, is part of the step: not a question and not a risk.
 - No way works: change the step so that one does, and record what it changes (`changes`).
 - `unknown` is for what only building can show. Say in `how` how the build deals with either outcome, and name the risk in the step.
-- Go through the steps once more as the one who builds them. Every place where you would stop for the user (an approval, a choice, a look at something, a "stop and ask" in the brief) goes into `waits` with how the build goes on without them: "the layout: the build draws a top-down sketch and builds the map from it".
+- Go through the steps once more as the one who builds them. Every place where you would stop for the user (an approval, a choice, a look at something, a "stop and ask" in the brief) goes into `waits` with how the build goes on without them: "the columns: the build takes the ones the orders page shows".
 - Steps that need wide reading can each go to a read-only agent, at the same time. Give it the step, its decisions and the gotcha files, and ask for needs with evidence. Look at a surprising answer yourself before you rely on it.
 
 ## 3. Plan
@@ -35,25 +35,25 @@ Write `<scratch>/<job>/plan.json`:
 {
   "brief": "<hash printed by CHECK>",
   "name": "the name of what is built, in plain words",
-  "possible": ["30 players in one boss arena"],
-  "notPossible": [{ "what": "Bosses that chase you to another map", "instead": "they stay in the arena, and its gates close" }],
+  "possible": ["A full year of orders in one go"],
+  "notPossible": [{ "what": "Refunds from before refunds were recorded", "instead": "left out" }],
   "steps": [
     {
-      "name": "Greybox map",
-      "what": "A new map made of plain blocks, with no final art.",
-      "builds": ["Coliseum: the boss arena, a separate part of the same map, 30 players wide"],
-      "done": "it can be walked end to end in the game",
+      "name": "CSV download",
+      "what": "A button that saves the orders as a spreadsheet file.",
+      "builds": ["Download button: on the orders page, one month or one year at a time"],
+      "done": "the file's total matches the total on the orders page",
       "risks": [],
       "tradeoffs": [],
-      "decisions": ["map-size", "coliseum"],
+      "decisions": ["columns", "period"],
       "needs": [{ "need": "what must exist or be possible", "answer": "yes", "found": "what you opened or tried, and what it showed", "how": "the way it is done" }]
     }
   ],
-  "end": "a version you can play",
+  "end": "a version you can use",
   "later": ["what is not in this build"],
   "general": ["ids of decisions that hold for the whole job, or for later"],
   "waits": [],
-  "changes": [{ "id": "boss-pool", "now": "what holds instead", "why": "what the research showed" }],
+  "changes": [{ "id": "refunds", "now": "what holds instead", "why": "what the research showed" }],
   "questions": []
 }
 ```
