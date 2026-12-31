@@ -18,7 +18,7 @@ The user lets a skill change itself without seeing the change first, **as long a
 5. Run the skill's tests and eval cases. A plugin with evals: `claude plugin eval` (on Windows it needs WSL2; the plugin may have a script for it). A skill with no plugin: give the case to a fresh agent that reads the changed skill, and check what it does against what the case expects.
 6. A change that removes or loosens anything (a rule, a check, a step, a test) gets a harder look: run every eval case of the skill, and have a fresh agent argue for keeping what you took out. Removing is welcome when that argument loses.
 7. All pass: commit this skill's change alone, on the branch its folder is on, then `NOTES done <id> "<what changed>"`. A change to a skill installed from a folder can be live at once; one installed as a copy arrives only after its version is raised and it is updated. Any fail: undo the change and leave the note open. Never weaken a test or a grader to get there.
-8. Tell the user in one or two lines what changed, or what is stuck.
+8. Your whole report is two lines at most: what changed and that it passed, or what is stuck. The rest only if they ask.
 
 Evals that cost money beyond the user's plan: ask first.
 

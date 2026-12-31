@@ -158,7 +158,7 @@ export function makeChart(from, to) {
 // A job's chart sits beside its brief, and nothing is handed over without it: { page } when drawn, else { status, message }.
 export function jobChart(dir) {
   const file = join(dir, 'chart.json');
-  if (!existsSync(file)) return { status: 1, message: `CHART\nBefore the hand-over, write ${file}, then run the check again. Start from .claude/intake/chart.json; none yet: draw it from a look at the project's source. Mark what this job adds as idea, and what it changes as partly.\n\n${FORMAT}` };
+  if (!existsSync(file)) return { status: 1, message: `CHART\nBefore the hand-over, write ${file}, then run the check again. Start from .claude/intake/chart.json; none yet: draw it from a look at the project's source. What works today is built. What this job adds is idea, and a part whose job visibly changes is partly.\n\n${FORMAT}` };
   const page = join(dir, 'chart.html');
   const problems = makeChart(file, page);
   return problems.length ? { status: 2, message: ['BROKEN', ...problems.map((p) => `- ${p}`)].join('\n') } : { page };
