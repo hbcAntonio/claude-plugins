@@ -17,7 +17,7 @@ The user lets a skill change itself without seeing the change first, **as long a
 4. Add or extend an eval case or test that fails without the change.
 5. Run the skill's tests and eval cases. A plugin with evals: `claude plugin eval` (on Windows it needs WSL2; the plugin may have a script for it). A skill with no plugin: give the case to a fresh agent that reads the changed skill, and check what it does against what the case expects.
 6. A change that removes or loosens anything (a rule, a check, a step, a test) gets a harder look: run every eval case of the skill, and have a fresh agent argue for keeping what you took out. Removing is welcome when that argument loses.
-7. All pass: commit this skill's change alone, on the branch its folder is on, then `NOTES done <id> "<what changed>"`. Any fail: undo the change and leave the note open. Never weaken a test or a grader to get there.
+7. All pass: commit this skill's change alone, on the branch its folder is on, then `NOTES done <id> "<what changed>"`. A plugin installed from a folder runs from a copy: raise its version and update the installed plugin, or the change reaches nobody. Any fail: undo the change and leave the note open. Never weaken a test or a grader to get there.
 8. Tell the user in one or two lines what changed, or what is stuck.
 
 Evals that cost money beyond the user's plan: ask first.
