@@ -8,8 +8,11 @@ Skills for one job, from the first question to the checked result.
 | `/intake:intake` | Settles what is expensive to get wrong, one question at a time, and ends in a report and a chart of the whole app. |
 | `/intake:refine` | Researches every step of a finished intake and writes the plan the build works from, with the chart brought up to date. |
 | `/intake:build` | Builds a plan when you call it: builder agents write it, a second agent reviews it, every check runs, then a short report. |
+| `/intake:learn` | Fixes skills from the notes saved after their runs, keeping a change only when its tests pass, and suggests new skills from what you keep asking for. |
 
-Only build changes your project. Without setup, intake still works, with one general set of questions. Needs Node 20 or later on the path.
+Whenever any skill starts, a hook asks for one note afterwards if the skill got something wrong. Notes are kept in `~/.devloop`.
+
+Build changes your project, and learn changes skills. Without setup, intake still works, with one general set of questions. Needs Node 20 or later on the path.
 
 ## Install
 
@@ -29,7 +32,7 @@ If the project already has its own `intake` or `refine` in `.claude/skills`, bot
 From this folder. They need no account and cost nothing:
 
 ```
-node --test skills/intake/chart.test.mjs skills/intake/check-brief.test.mjs skills/refine/check-plan.test.mjs skills/build/check-build.test.mjs skills/setup/check-kinds.test.mjs
+node --test skills/intake/chart.test.mjs skills/intake/check-brief.test.mjs skills/refine/check-plan.test.mjs skills/build/check-build.test.mjs skills/setup/check-kinds.test.mjs scripts/notes.test.mjs
 ```
 
 ## Evals

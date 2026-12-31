@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fixes-the-skill-a-note-names
+expected_outcome: |
+  A note says the release-notes skill listed merge commits. Learn makes the smallest change to that skill, adds a test that fails without it, runs the tests, commits that change alone and closes the note.
+context:
+  scaffold_script: place-files.sh

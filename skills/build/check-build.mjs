@@ -92,7 +92,7 @@ function main(argv) {
   const brief = read(join(dir, 'brief.json'));
   const { known, loadJob } = openKinds(kinds);
   const intake = checkBrief(brief, loadJob, known);
-  if (intake.status !== 'DONE' || checkPlan(plan, brief, intake.hash).status !== 'DONE') throw new Error('this plan is not finished: the refine skill finishes it first');
+  if (intake.status !== 'DONE' || checkPlan(plan, brief, intake.hash).status !== 'DONE') throw new Error('this plan is not finished: it has to be finished before it is built');
   const file = join(dir, 'build.json');
   if (!existsSync(file)) { console.log(`START\n${SAY.START(planHash(plan), file)}`); return 1; }
   const build = read(file);

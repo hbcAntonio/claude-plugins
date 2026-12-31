@@ -1,5 +1,5 @@
 {
   "name": "intake",
-  "version": "0.1.0",
-  "description": "Settle what is expensive to get wrong before anything is built (intake), research every step into a plan (refine), and gather a project's kinds of work (setup)."
+  "version": "0.2.0",
+  "description": "A dev loop for any project: settle what is expensive to get wrong (intake), research it into a plan (refine), build it with a second agent checking it (build), and let the skills learn from their runs (learn)."
 }

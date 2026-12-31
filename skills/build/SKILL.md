@@ -1,6 +1,6 @@
 ---
 name: build
-description: Use only when the user asks to build and names a plan the refine skill wrote ("build <path>"). Has builder agents write it, has another agent review it, runs every check, then reports.
+description: Use only when the user asks to build and names a finished plan ("build <path>"). Has builder agents write it, has another agent review it, runs every check, then reports.
 ---
 
 # Build
@@ -23,4 +23,4 @@ The reviewer built none of it. Fix what it finds; `left` is for what is not wort
 
 ## The job touches something new
 
-The build shows that the job touches a kind of work the brief does not cover: stop that part, and let the user decide whether to run intake on it.
+The build shows that the job touches a kind of work the brief does not cover: stop that part, and let the user decide whether to settle it first.
