@@ -1,14 +1,14 @@
-# Intake
+# Dev loop
 
 Skills for one job, from the first question to the checked result.
 
 | Skill | What it does |
 | --- | --- |
-| `/intake:setup` | Once per project: looks at the project, agrees with you on its kinds of work and what to ask in each, and writes `.claude/intake/`. |
-| `/intake:intake` | Settles what is expensive to get wrong, one question at a time, and ends in a report and a chart of the whole app. |
-| `/intake:refine` | Researches every step of a finished intake and writes the plan the build works from, with the chart brought up to date. |
-| `/intake:build` | Builds a plan when you call it: builder agents write it, a second agent reviews it, every check runs, then a short report. |
-| `/intake:learn` | Fixes skills from the notes saved after their runs, keeping a change only when its tests pass, and suggests new skills from what you keep asking for. |
+| `/devloop:setup` | Once per project: looks at the project, agrees with you on its kinds of work and what to ask in each, and writes `.claude/intake/`. |
+| `/devloop:intake` | Settles what is expensive to get wrong, one question at a time, and ends in a report and a chart of the whole app. |
+| `/devloop:refine` | Researches every step of a finished intake and writes the plan the build works from, with the chart brought up to date. |
+| `/devloop:build` | Builds a plan when you call it: builder agents write it, a second agent reviews it, every check runs, then a short report. |
+| `/devloop:learn` | Fixes skills from the notes saved after their runs, keeping a change only when its tests pass, and suggests new skills from what you keep asking for. |
 
 Whenever any skill starts, a hook asks for one note afterwards if the skill got something wrong. Notes are kept in `~/.devloop`.
 
@@ -20,7 +20,7 @@ From the folder that holds this one:
 
 ```
 claude plugin marketplace add ./intake-plugin
-claude plugin install intake@intake-local
+claude plugin install devloop@devloop-local
 ```
 
 To try it for one session only: `claude --plugin-dir ./intake-plugin`.

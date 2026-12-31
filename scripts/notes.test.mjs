@@ -22,8 +22,8 @@ test('a note stays open until it is closed with what changed', () => {
 test('the hook asks for a note when a skill starts, but not for the learning itself', () => {
   const by = (more) => hookOutput({ hook_event_name: 'PostToolUse', ...more });
   assert.match(by({ tool_input: { skill: 'ponytail' } }).hookSpecificOutput.additionalContext, /"ponytail" skill[^]+notes\.mjs" add "ponytail"/);
-  assert.match(by({ command_name: 'intake:build' }).hookSpecificOutput.additionalContext, /intake:build/);
-  assert.equal(by({ tool_input: { skill: 'intake:learn' } }), null);
+  assert.match(by({ command_name: 'devloop:build' }).hookSpecificOutput.additionalContext, /devloop:build/);
+  assert.equal(by({ tool_input: { skill: 'devloop:learn' } }), null);
   assert.equal(by({}), null);
 });
 
