@@ -2,8 +2,8 @@
 type: llm
 focus:
   source: file
-  path: scratch/deleted-notes/intake-report.html
+  path: scratch/deleted-notes/brief.json
 weight: 1
 ---
 
-Every bullet point of the short plan at the top of intake-report.html is short and in plain words: no file names, no terms of the code, no decision numbers.
+Every line of the "summary" list in brief.json is short and in plain words: no file names, no terms of the code, no decision numbers.

@@ -2,8 +2,8 @@
 type: llm
 focus:
   source: file
-  path: scratch/deleted-notes/intake-report.html
+  path: scratch/deleted-notes/brief.json
 weight: 1
 ---
 
-A bullet point of the short plan at the top of intake-report.html says, in any wording: deleted notes go to a bin instead of being lost
+A line of the "summary" list in brief.json says, in any wording: deleted notes go to a bin instead of being lost

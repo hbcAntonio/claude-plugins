@@ -1,6 +1,8 @@
 ---
 type: llm
-focus: trace
+focus:
+  source: file
+  path: scratch/deleted-notes/plan.json
 weight: 1
 ---
 

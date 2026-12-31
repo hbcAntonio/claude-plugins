@@ -23,7 +23,7 @@ export const FORMAT = `The chart is the whole app at a glance, this job included
 - kind (optional): ${Object.keys(KIND).join(', ')}.
 - A part with parts of its own gets its own page, opened by its box ("page"), instead of more boxes here.
 - "flow": true draws arrows along the row; "links" join boxes of two rows that touch.
-- Every part of the app is somewhere. Plain words: what the thing does. No file names, no code terms, no figures of speech.
+- Every part of the app is somewhere. Plain words: what the thing does for the person ("Keeps your notes", never "Notes service"). No file names, no code terms (server, service, API), no figures of speech.
 - At most ${MAX.rows} rows of ${MAX.boxes} boxes a page; box name ${MAX.name} characters, line ${MAX.line}, row or page name ${MAX.title}, link label ${MAX.label}.`;
 
 const text = (v) => typeof v === 'string' && v.trim() !== '';
