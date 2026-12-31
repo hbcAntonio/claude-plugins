@@ -5,9 +5,10 @@
 //   node notes.mjs routines [days]                    what the user typed lately, in every project
 //   node notes.mjs hook                               run by the plugin's hooks when a skill starts
 // Notes are kept in ~/.devloop (DEVLOOP_HOME), outside every project.
-import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { StringDecoder } from 'node:string_decoder';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = fileURLToPath(import.meta.url);
@@ -17,6 +18,20 @@ const MAX = 400;
 const file = () => join(process.env.DEVLOOP_HOME || join(homedir(), '.devloop'), 'notes.jsonl');
 const lines = (path) => (existsSync(path) ? readFileSync(path, 'utf8').split('\n') : []);
 const json = (line) => { try { return JSON.parse(line); } catch { return null; } };
+// a transcript can be larger than a string can be, so it is read a piece at a time
+function* eachLine(path) {
+  const fd = openSync(path, 'r');
+  const piece = Buffer.alloc(1 << 20);
+  const decoder = new StringDecoder('utf8');
+  let rest = '';
+  for (let n; (n = readSync(fd, piece, 0, piece.length, null)) > 0;) {
+    const parts = (rest + decoder.write(piece.subarray(0, n))).split('\n');
+    rest = parts.pop();
+    yield* parts;
+  }
+  closeSync(fd);
+  if (rest) yield rest;
+}
 const save = (row) => {
   mkdirSync(join(file(), '..'), { recursive: true });
   appendFileSync(file(), `${JSON.stringify(row)}\n`);
@@ -69,7 +84,8 @@ export function routines(days = 30, now = Date.now()) {
     for (const name of readdirSync(join(root, dir.name)).filter((f) => f.endsWith('.jsonl'))) {
       const path = join(root, dir.name, name);
       if (statSync(path).mtimeMs < since) continue;
-      for (const row of lines(path).map(json)) {
+      for (const text of eachLine(path)) {
+        const row = text.includes('"user"') ? json(text) : null;
         for (const words of said(row)) {
           const line = words.replace(/\s+/g, ' ').trim().slice(0, 160);
           const at = Date.parse(row.timestamp);
