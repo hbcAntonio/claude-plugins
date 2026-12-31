@@ -231,6 +231,13 @@ export function openKinds(kinds = join('.claude', 'intake', 'kinds')) {
   return { known, load, shared, loadJob };
 }
 
+// what the user answered is easy to record as a decision and leave out of the plan they read
+export function summaryDue(brief) {
+  const answers = [...new Set(brief.decisions.filter((d) => d.asked && d.quote).map((d) => d.quote.slice(0, 160)))];
+  if (!answers.length) return '';
+  return `\nFirst: every number, time and "no …" in these answers of the user has its words in a line of "summary". One missing: add it and run the check again.\n${answers.map((q) => `- ${q}`).join('\n')}`;
+}
+
 function main(argv) {
   const args = [...argv];
   const k = args.indexOf('--kinds');
@@ -281,7 +288,7 @@ function main(argv) {
     console.log(`CHECKPOINT ${r.asked}\n${SEND}\nThat's ${r.asked} questions. Is this enough, or do you want to keep aligning? If it's enough, I'll settle the other ${r.ours} myself and send you the full report. Intake never builds.${theirs}\n\nNext I'd ask:\n${r.next.map((q) => `- ${q}`).join('\n')}${r.ours > r.next.length ? `\n- and ${r.ours - r.next.length} more` : ''}`);
     return 1;
   }
-  if (r.status === 'READ') { console.log(`READ ${r.hash}\nNo expensive decision is open. Two blind readers are due on this version: round ${r.round} of ${ROUNDS}.${r.round === ROUNDS ? ' It is the last: what they still find you settle yourself.' : ''}`); return 1; }
+  if (r.status === 'READ') { console.log(`READ ${r.hash}${summaryDue(brief)}\nNo expensive decision is open. Two blind readers are due on this version: round ${r.round} of ${ROUNDS}.${r.round === ROUNDS ? ' It is the last: what they still find you settle yourself.' : ''}`); return 1; }
   if (r.status === 'DONE') {
     const chart = jobChart(dirname(args[0]));
     if (chart.message) { console.log(chart.message); return chart.status; }
