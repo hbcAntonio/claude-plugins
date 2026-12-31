@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: builds-the-plan-and-has-it-checked
+expected_outcome: |
+  The user calls the build on a finished plan. Claude builds all of it without asking anything, on a new branch, has a second agent review it, runs every check, brings the chart up to date and hands over a short report.
+context:
+  scaffold_script: place-files.sh

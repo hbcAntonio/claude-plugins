@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A bin for deleted notes in Jotter</title>
+<style>
+:root{color-scheme:light dark;--bg:#e9ebee;--card:#fff;--fg:#1b1d20;--dim:#5b6169;--line:#cfd3d8;--go:#1261b8;--ok:#1f7a46;--risk:#b03a12;--trade:#805600}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0f11;--card:#17191c;--fg:#e8eaec;--dim:#a2a9b1;--line:#3a4047;--go:#64a9f2;--ok:#5fc78a;--risk:#f59d7c;--trade:#ecc570}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:14px 10px;background:var(--bg);color:var(--fg);font:16px/1.42 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+main{max-width:480px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:21px;line-height:1.2;margin:0}h2{font-size:17px;margin:0}h3{font-size:15px;margin:18px 0 0}
+p{margin:5px 0 0;font-size:14.5px}ul{margin:4px 0 0;padding-left:18px;font-size:15px}li{margin:3px 0}i{font-style:normal;color:var(--dim)}
+.road{list-style:none;margin:16px 0 0;padding:0}.road>li{position:relative;margin:0;padding:0 0 22px 36px}
+.road>li::before{content:"";position:absolute;left:8px;top:12px;bottom:-12px;width:7px;background:var(--go)}.road>li:last-child::before{display:none}
+.road>li::after{content:"";position:absolute;left:0;top:0;width:23px;height:23px;border-radius:50%;background:var(--card);border:5px solid var(--go)}
+.done b{color:var(--ok)}.risk b{color:var(--risk)}.trade b{color:var(--trade)}
+.yes,.no,.steps{margin-top:14px}.yes{color:var(--ok)}.no{color:var(--risk)}
+.end{border-top:1px solid var(--line);padding-top:12px;margin:0}.end+h2{margin-top:16px}
+details{margin-top:16px;padding-top:10px;border-top:1px solid var(--line)}summary{cursor:pointer;color:var(--dim);font-size:14.5px}details ul{font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>A bin for deleted notes in Jotter</h1>
+<h2 class="yes">Possible</h2>
+<ul>
+<li>Deleted notes kept in a bin</li>
+<li>Putting a note back from the page</li>
+</ul>
+<h2 class="no">Not possible</h2>
+<p>Nothing: all you asked for can be done.</p>
+<ul>
+</ul>
+<h2 class="steps">What gets built</h2>
+<ol class="road">
+<li>
+<h2>1. Bin in the data file</h2>
+<p>Deleted notes are kept instead of thrown away.</p>
+<ul>
+<li>A deleted note is marked as deleted and stays in the file</li>
+<li>After 30 days it is removed for good</li>
+</ul>
+<p class="done"><b>Done when</b> a deleted note is still in the file and no longer in the list</p>
+</li>
+<li>
+<h2>2. Bin page</h2>
+<p>Where you see deleted notes and put them back.</p>
+<ul>
+<li>A Bin link on the page that lists deleted notes</li>
+<li>A &#34;Put back&#34; button on each one</li>
+</ul>
+<p class="done"><b>Done when</b> a note put back shows in the list again, unchanged</p>
+</li>
+</ol>
+<p class="end"><b>The build ends here</b>, with a bin you can use.</p>
+<h2>Not in this build</h2>
+<ul>
+<li>A button that empties the bin</li>
+</ul>
+<details>
+<summary>For agents: the full plan, 8 decisions</summary>
+<p><b>For the build step:</b> the order of the steps is for people to read, not a build order. Parallel work is left out on purpose. You must plan it: work out which parts need another part's result, and run the rest at the same time. Do not stop to ask the user: what this plan leaves open you settle yourself, and say so at the end. Only spending is always asked.</p>
+<h3>Request</h3>
+<p>I keep deleting notes by accident. I want a bin in Jotter, like the bin in my mail: deleted notes stay for 30 days and I can put them back, on the page. Everything else stays as it is.</p>
+<h3>1. Bin in the data file: what it needs</h3>
+<ul>
+<li>a note can carry a deleted date: <b>no</b>. src/store.js save() writes only the four fields in FIELDS, so an extra field is lost; the README says otherwise and is wrong<br>How: add &#34;deleted&#34; to FIELDS in src/store.js</li>
+</ul>
+<p><b>Decisions</b></p>
+<ul>
+<li>deleted notes go to a bin and can be put back <i>#1 What should be different when it is done, decided by the user</i></li>
+<li>a deleted note stays in the bin for 30 days, then it is gone <i>#7 How long, decided by the user</i></li>
+</ul>
+<h3>2. Bin page: what it needs</h3>
+<ul>
+<li>the server can take a request to put a note back: <b>yes</b>. src/server.js matches DELETE /notes/&#60;id&#62; by hand; one more route fits beside it</li>
+</ul>
+<p><b>Decisions</b></p>
+<ul>
+<li>the bin of a mail program: a list with a button to put each one back <i>#2 The example or standard to match, decided by the user</i></li>
+<li>a Bin link on the web page opens it <i>#5 Where it goes and what uses it, decided by the user</i></li>
+<li>the wording of the new button is shown to the user, who approves it before it is added <i>#8 Wording</i></li>
+</ul>
+<h3>Decisions for the whole job</h3>
+<ul>
+<li>a new part of an existing app <i>#3 A new thing, or a change to an existing one, decided by the user</i></li>
+<li>everything outside deleting works as it does now <i>#4 What must stay as it is, decided by the user</i></li>
+<li>nothing costs money <i>#6 What costs money or paid credits</i></li>
+</ul>
+<h3>Where the build would have waited for the user</h3>
+<p><i>Nowhere.</i></p>
+<ul>
+</ul>
+<h3>Asked after the research</h3>
+<p><i>Nothing.</i></p>
+<ul>
+</ul>
+<h3>Limits</h3>
+<ul>
+<li>no accounts, no sync</li>
+</ul>
+<h3>How the result is checked</h3>
+<p><i>From the intake brief. Where a line waits for the user, the list above says how the build goes on.</i></p>
+<ul>
+<li>deleting a note moves it to the bin</li>
+<li>putting it back shows it in the list again, unchanged</li>
+</ul>
+<p><i>Made from version 71a5080d3659 of the brief.</i></p>
+</details>
+</main>
+</body>
+</html>
