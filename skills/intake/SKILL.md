@@ -82,7 +82,7 @@ A subagent or worker session sends the question to the session that started it.
 
 ## Report
 
-`DONE` writes the report next to the brief, and the user revises the plan on it. Its format is not intake's business: it lives in a template, `report.html` next to this file, or the project's own in `.claude/intake/` (`report.html`, `.md` or `.txt`). The note at its top says how to change it.
+`DONE` writes the report next to the brief, and the user revises the plan on it. Its format is not intake's business: it lives in a template, `report-template.html` next to this file, or the project's own in `.claude/intake/` (`report.html`, `.md` or `.txt`). The note at its top says how to change it.
 
 - The script writes the report, not you. Never edit, shorten, summarize or retell it. Something is wrong or unclear in it: fix the brief and run the check again.
 - Send the file with the tool that puts a file in front of the user, or link it when there is none, and with it only the closing lines as printed.

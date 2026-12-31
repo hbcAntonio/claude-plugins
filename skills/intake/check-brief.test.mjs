@@ -81,7 +81,7 @@ test('the report has what it needs before it is written', () => {
   assert.equal(run(brief(ready, { risks: undefined, questions: undefined })).status, 'READ');
 });
 
-const templateFile = new URL('./report.html', import.meta.url);
+const templateFile = new URL('./report-template.html', import.meta.url);
 const standard = readFileSync(templateFile, 'utf8');
 const about = (b, result = run(b)) => ({ job, kindName: (k) => k, result: { hash: briefHash(b), asked: 0, corrected: 0, enough: false, ...result } });
 const html = (b, result) => fillTemplate(standard, reportData(b, about(b, result))).text;
@@ -511,4 +511,10 @@ test('command line, in a project without an intake folder: the generic kind', ()
   assert.match(cli(file).stdout, /^READ /);
   write(passed(done));
   assert.match(cli(file).stdout, /^DONE /);
+});
+
+// `claude plugin eval` takes a folder holding a report.html for eval output, and the run then sees it empty
+test('no skill ships a file named report.html', () => {
+  const found = readdirSync(new URL('../', import.meta.url), { recursive: true }).filter((n) => /(^|[\\/])report\.html$/.test(n));
+  assert.deepEqual(found, []);
 });

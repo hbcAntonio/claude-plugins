@@ -80,4 +80,4 @@ Run `CHECK` after every change to `plan.json`.
   - "Yes", "ok", "build it": starts nothing here. Say only that the plan is finished, and give its path. A build is called with that path, by a build command or in words ("build <path>"); that is new work, not refine.
 - `BROKEN` (exit 2): fix the plan; never work around the check. If the brief changed, look at what is new and set the new hash.
 
-The script writes the plan's page, not you: never edit, shorten or retell it. Its format is the template `plan.html` next to this file, or the project's own in `.claude/intake/` (`plan.html`, `.md` or `.txt`). The user wants it to look different: change the template, nothing else.
+The script writes the plan's page, not you: never edit, shorten or retell it. Its format is the template `plan-template.html` next to this file, or the project's own in `.claude/intake/` (`plan.html`, `.md` or `.txt`). The user wants it to look different: change the template, nothing else.

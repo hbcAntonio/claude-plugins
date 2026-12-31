@@ -88,7 +88,7 @@ test('only what research cannot settle is asked, and the user can leave it to us
   broken(run({ questions: [{ ...q, ask: 'x'.repeat(161) }] }), 'at most 160');
 });
 
-const template = readFileSync(new URL('./plan.html', import.meta.url), 'utf8');
+const template = readFileSync(new URL('./plan-template.html', import.meta.url), 'utf8');
 const job = { decisions: [{ id: 'paid', name: 'spending', delegable: false }] };
 const about = { job, kindName: (k) => k, result: { hash, asked: 0, corrected: 0, enough: false } };
 const full = { ...plan, later: ['A sound'], waits: ['the tint: picked by the build'], changes: [{ id: 'tint', now: 'a shade darker', why: 'contrast' }], steps: [{ ...step, risks: ['it may <wrap>'], needs: [{ ...need, answer: 'no', how: 'widen the panel' }] }] };

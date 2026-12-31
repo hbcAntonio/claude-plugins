@@ -64,7 +64,8 @@ export function reportData(brief, { job, kindName, result }) {
 export function findTemplate(project, skill, name = 'report') {
   const own = ['.html', '.md', '.txt'].map((e) => join(project, `${name}${e}`)).filter((p) => existsSync(p));
   if (own.length > 1) throw new Error(`two report templates, keep one: ${own.join(', ')}`);
-  return own[0] ?? join(skill, `${name}.html`);
+  // not report.html: `claude plugin eval` takes a folder holding that name for eval output and hides it from the run
+  return own[0] ?? join(skill, `${name}-template.html`);
 }
 
 // {{field}}, {{#field}} shown when it is there, once per item of a list {{/field}}, {{^field}} shown when it is not {{/field}},
